@@ -81,8 +81,8 @@ export const redesSociales = {
     url: "https://www.instagram.com/imperiobarberstudio/",
   },
   tiktok: {
-    usuario: "@imperiobarberstudio",
-    url: "https://www.tiktok.com/@imperiobarberstudio",
+    usuario: "@imperio_barber.studi0",
+    url: "https://www.tiktok.com/@imperio_barber.studi0",
   },
 };
 
@@ -96,8 +96,10 @@ export type VideoRedes = {
 // TikTok: copia el link del video (ej: https://www.tiktok.com/@usuario/video/1234567890123456789)
 // El video se muestra automáticamente en la sección "En Redes", sin tocar ningún componente.
 export const videosRedes: VideoRedes[] = [
-  { plataforma: "tiktok", url: "https://vt.tiktok.com/ZSVYbUarS/" },
-  { plataforma: "tiktok", url: "https://vt.tiktok.com/ZSVYbUrW6/" },
+  { plataforma: "tiktok", url: "https://www.tiktok.com/@imperio_barber.studi0/video/7674117870405668116" },
+  { plataforma: "tiktok", url: "https://www.tiktok.com/@imperio_barber.studi0/video/7672987252783418644" },
+  { plataforma: "tiktok", url: "https://www.tiktok.com/@imperio_barber.studi0/video/7669935263753227541" },
+  { plataforma: "tiktok", url: "https://www.tiktok.com/@imperio_barber.studi0/video/7666901105984490773" },
 ];
 
 export const bookingUrl = "https://barberiaimperio.vercel.app/sedes";
