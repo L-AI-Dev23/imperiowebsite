@@ -10,7 +10,7 @@ export default function Hero() {
       id="top"
       className="relative flex min-h-screen items-center justify-center overflow-hidden bg-radial-glow px-6 pb-20 pt-36 text-center"
     >
-      <div className="mx-auto max-w-3xl">
+      <div className="mx-auto max-w-4xl">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
@@ -19,32 +19,32 @@ export default function Hero() {
           <Image
             src="/images/logo.png"
             alt="Imperio Barber Studio"
-            width={150}
-            height={150}
-            className="mx-auto mb-8 rounded-full shadow-gold"
+            width={759}
+            height={329}
+            className="mx-auto -mb-6 w-[340px] object-contain sm:w-[460px] lg:-mb-10 lg:w-[560px]"
             priority
           />
         </motion.div>
-
-        <motion.span
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.1 }}
-          className="mb-4 block text-[0.75rem] uppercase tracking-[0.4em] text-gold"
-        >
-          Comas · Lima · Perú · Desde 2014
-        </motion.span>
 
 <motion.h1
   initial={{ opacity: 0, y: 24 }}
   animate={{ opacity: 1, y: 0 }}
   transition={{ duration: 0.9, delay: 0.2 }}
-  className="text-balance font-display text-[2.6rem] leading-[1.05] text-bone sm:text-6xl lg:text-7xl"
+  className="relative z-10 text-balance font-display text-[2.6rem] leading-[1.05] text-bone sm:text-6xl lg:text-7xl"
 >
   Tu mejor <em className="not-italic text-gold-bright">versión</em>
   <br />
   empieza aquí
 </motion.h1>
+
+        <motion.span
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.25 }}
+          className="mt-5 block text-[0.72rem] uppercase tracking-[0.35em] text-gold-dim"
+        >
+          Comas · Lima · Perú · Desde 2014
+        </motion.span>
 
         <motion.p
           initial={{ opacity: 0, y: 24 }}
