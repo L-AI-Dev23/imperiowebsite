@@ -19,8 +19,8 @@ export const sedes: Sede[] = [
     id: "comas",
     nombre: "Imperio Comas",
     direccion: "Av. Micaela Bastidas 299, Comas, Lima 01",
-    mapaQuery: "Av.+Micaela+Bastidas+299,+Comas,+Lima+15311,+Peru",
-    mapsUrl: "https://maps.app.goo.gl/USwDVQuSy8Uks4h18",
+    mapaQuery: "IMPERIO+Barber+Studio+Av+Micaela+Bastidas+299+Comas+Lima",
+    mapsUrl: "https://maps.app.goo.gl/UnkLC96xjX7DyNy98",
     horario: "Lunes a Domingo · 10:00 AM – 9:00 PM",
     barberos: [
       {
