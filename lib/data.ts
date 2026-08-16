@@ -96,8 +96,8 @@ export type VideoRedes = {
 // TikTok: copia el link del video (ej: https://www.tiktok.com/@usuario/video/1234567890123456789)
 // El video se muestra automáticamente en la sección "En Redes", sin tocar ningún componente.
 export const videosRedes: VideoRedes[] = [
-  // { plataforma: "instagram", url: "https://www.instagram.com/reel/EJEMPLO123/" },
-  // { plataforma: "tiktok", url: "https://www.tiktok.com/@imperiobarberstudio/video/1234567890123456789" },
+  { plataforma: "tiktok", url: "https://vt.tiktok.com/ZSVYbUarS/" },
+  { plataforma: "tiktok", url: "https://vt.tiktok.com/ZSVYbUrW6/" },
 ];
 
 export const bookingUrl = "https://barberiaimperio.vercel.app/sedes";

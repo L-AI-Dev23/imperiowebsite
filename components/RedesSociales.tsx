@@ -1,5 +1,6 @@
 "use client";
 
+import Script from "next/script";
 import { motion } from "framer-motion";
 import { Instagram, Music2, Play } from "lucide-react";
 import { redesSociales, videosRedes } from "@/lib/data";
@@ -10,11 +11,6 @@ function extractInstagramEmbedUrl(url: string) {
   // Acepta /reel/ID/, /p/ID/, /tv/ID/ — con o sin barra final, con o sin query params
   const clean = url.split("?")[0].replace(/\/$/, "");
   return `${clean}/embed`;
-}
-
-function extractTikTokVideoId(url: string) {
-  const match = url.match(/\/video\/(\d+)/);
-  return match ? match[1] : null;
 }
 
 function VideoEmbed({ v }: { v: (typeof videosRedes)[number] }) {
@@ -32,27 +28,31 @@ function VideoEmbed({ v }: { v: (typeof videosRedes)[number] }) {
     );
   }
 
-  const tiktokId = extractTikTokVideoId(v.url);
-  if (!tiktokId) return null;
-
+  // TikTok: usamos el embed oficial (blockquote + embed.js), que resuelve
+  // tanto links largos (tiktok.com/@usuario/video/123...) como links cortos
+  // (vt.tiktok.com/XXXXX/) sin que nosotros tengamos que extraer el ID.
   return (
-    <div className="aspect-[9/16] w-full overflow-hidden border border-line bg-ink-charcoal">
-      <iframe
-        src={`https://www.tiktok.com/embed/v2/${tiktokId}`}
-        className="h-full w-full border-0"
-        loading="lazy"
-        allow="autoplay; encrypted-media"
-        title="Video de TikTok"
-      />
+    <div className="flex aspect-[9/16] w-full items-center justify-center overflow-hidden border border-line bg-ink-charcoal [&_section]:!m-0 [&_section]:!min-w-0">
+      <blockquote
+        className="tiktok-embed"
+        cite={v.url}
+        style={{ maxWidth: "100%", minWidth: "100%" }}
+      >
+        <a href={v.url} target="_blank" rel="noopener noreferrer" />
+      </blockquote>
     </div>
   );
 }
 
 export default function RedesSociales() {
   const hayVideos = videosRedes.length > 0;
+  const hayTiktok = videosRedes.some((v) => v.plataforma === "tiktok");
 
   return (
     <section id="redes" className="border-y border-line bg-ink-soft px-6 py-28">
+      {hayTiktok && (
+        <Script src="https://www.tiktok.com/embed.js" strategy="afterInteractive" />
+      )}
       <div className="mx-auto max-w-6xl">
         <div className="mx-auto mb-12 max-w-xl text-center">
           <span className="mb-4 block text-[0.72rem] uppercase tracking-[0.35em] text-gold">
@@ -89,7 +89,7 @@ export default function RedesSociales() {
         </div>
 
         {hayVideos ? (
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {videosRedes.map((v, i) => (
               <motion.div
                 key={v.url}
