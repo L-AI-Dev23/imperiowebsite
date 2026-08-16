@@ -21,7 +21,7 @@ export default function Hero() {
             alt="Imperio Barber Studio"
             width={759}
             height={329}
-            className="mx-auto -mb-6 w-[340px] object-contain sm:w-[460px] lg:-mb-10 lg:w-[560px]"
+            className="mx-auto -mt-8 mb-6 w-[340px] object-contain sm:w-[460px] lg:-mt-14 lg:mb-8 lg:w-[560px]"
             priority
           />
         </motion.div>

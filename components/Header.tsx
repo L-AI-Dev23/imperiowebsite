@@ -19,15 +19,23 @@ export default function Header() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 border-b border-line bg-ink/85 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3.5">
-        <a href="#top" className="flex items-center">
+        <a href="#top" className="flex items-center gap-3">
           <Image
             src="/images/logo-header.png"
             alt="Imperio Barber Studio"
-            width={759}
-            height={329}
-            className="h-11 w-auto object-contain"
+            width={44}
+            height={44}
+            className="h-10 w-10 object-contain"
             priority
           />
+          <div>
+            <span className="block font-display text-[0.95rem] tracking-widest text-bone">
+              IMPERIO
+            </span>
+            <span className="block font-body text-[0.58rem] tracking-[0.3em] uppercase text-gold">
+              Barber Studio
+            </span>
+          </div>
         </a>
 
         <nav className="hidden gap-8 md:flex">

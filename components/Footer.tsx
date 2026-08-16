@@ -8,14 +8,22 @@ export default function Footer() {
   return (
     <footer className="border-t border-line bg-ink px-6 pb-8 pt-14 text-center">
       <div className="mx-auto flex max-w-6xl flex-col items-center">
-        <div className="mb-5 flex items-center">
+        <div className="mb-5 flex items-center gap-3">
           <Image
             src="/images/logo-header.png"
             alt="Imperio Barber Studio"
-            width={759}
-            height={329}
-            className="h-12 w-auto object-contain"
+            width={44}
+            height={44}
+            className="h-10 w-10 object-contain"
           />
+          <div className="text-left">
+            <span className="block font-display tracking-widest text-bone">
+              IMPERIO
+            </span>
+            <span className="block text-[0.58rem] uppercase tracking-[0.3em] text-gold">
+              Barber Studio
+            </span>
+          </div>
         </div>
 
         <div className="plume-divider my-6">
