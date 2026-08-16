@@ -35,16 +35,16 @@ export default function Hero() {
           Comas · Lima · Perú · Desde 2014
         </motion.span>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.2 }}
-          className="text-balance font-display text-[2.6rem] leading-[1.05] text-bone sm:text-6xl lg:text-7xl"
-        >
-          Donde cada corte
-          <br />
-          se gana su <em className="not-italic text-gold-bright">corona</em>
-        </motion.h1>
+<motion.h1
+  initial={{ opacity: 0, y: 24 }}
+  animate={{ opacity: 1, y: 0 }}
+  transition={{ duration: 0.9, delay: 0.2 }}
+  className="text-balance font-display text-[2.6rem] leading-[1.05] text-bone sm:text-6xl lg:text-7xl"
+>
+  Tu mejor <em className="not-italic text-gold-bright">versión</em>
+  <br />
+  empieza aquí
+</motion.h1>
 
         <motion.p
           initial={{ opacity: 0, y: 24 }}
