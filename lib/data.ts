@@ -86,6 +86,20 @@ export const redesSociales = {
   },
 };
 
+export type VideoRedes = {
+  plataforma: "instagram" | "tiktok";
+  url: string; // URL completa del post/reel/video (la que copias desde la app)
+};
+
+// Agrega aquí los links de tus reels de Instagram y videos de TikTok.
+// Instagram: copia el link del reel/post (ej: https://www.instagram.com/reel/XXXXXXXXXXX/)
+// TikTok: copia el link del video (ej: https://www.tiktok.com/@usuario/video/1234567890123456789)
+// El video se muestra automáticamente en la sección "En Redes", sin tocar ningún componente.
+export const videosRedes: VideoRedes[] = [
+  // { plataforma: "instagram", url: "https://www.instagram.com/reel/EJEMPLO123/" },
+  // { plataforma: "tiktok", url: "https://www.tiktok.com/@imperiobarberstudio/video/1234567890123456789" },
+];
+
 export const bookingUrl = "https://barberiaimperio.vercel.app/sedes";
 
 export const pilares = [

@@ -10,7 +10,7 @@ export default function Footer() {
       <div className="mx-auto flex max-w-6xl flex-col items-center">
         <div className="mb-5 flex items-center gap-3">
           <Image
-            src="/images/logo.jpeg"
+            src="/images/logo.png"
             alt="Imperio Barber Studio"
             width={40}
             height={40}

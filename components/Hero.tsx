@@ -17,7 +17,7 @@ export default function Hero() {
           transition={{ duration: 0.9 }}
         >
           <Image
-            src="/images/logo.jpeg"
+            src="/images/logo.png"
             alt="Imperio Barber Studio"
             width={150}
             height={150}

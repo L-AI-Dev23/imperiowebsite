@@ -21,7 +21,7 @@ export default function Header() {
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3.5">
         <a href="#top" className="flex items-center gap-3">
           <Image
-            src="/images/logo.jpeg"
+            src="/images/logo.png"
             alt="Imperio Barber Studio"
             width={40}
             height={40}

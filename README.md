@@ -31,7 +31,7 @@ components/
 lib/
   data.ts               # Modelo de datos: sedes, barberos, servicios, redes sociales
 public/images/
-  logo.jpeg               # Logo del negocio
+  logo.png               # Logo del negocio
 ```
 
 ## Cómo agregar la segunda sede
