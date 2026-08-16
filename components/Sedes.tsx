@@ -118,9 +118,6 @@ export default function Sedes() {
                       </div>
                       <div>
                         <p className="text-sm text-bone">{b.nombre}</p>
-                        <p className="text-[0.7rem] uppercase tracking-wide text-gold-dim">
-                          {b.especialidad}
-                        </p>
                       </div>
                     </div>
                   ))}
