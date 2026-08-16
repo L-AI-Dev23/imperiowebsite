@@ -13,6 +13,11 @@ function extractInstagramEmbedUrl(url: string) {
   return `${clean}/embed`;
 }
 
+function extractTikTokVideoId(url: string) {
+  const match = url.match(/\/video\/(\d+)/);
+  return match ? match[1] : null;
+}
+
 function VideoEmbed({ v }: { v: (typeof videosRedes)[number] }) {
   if (v.plataforma === "instagram") {
     return (
@@ -28,14 +33,18 @@ function VideoEmbed({ v }: { v: (typeof videosRedes)[number] }) {
     );
   }
 
-  // TikTok: usamos el embed oficial (blockquote + embed.js), que resuelve
-  // tanto links largos (tiktok.com/@usuario/video/123...) como links cortos
-  // (vt.tiktok.com/XXXXX/) sin que nosotros tengamos que extraer el ID.
+  // TikTok: embed oficial (blockquote + embed.js). El atributo
+  // data-video-id es OBLIGATORIO según la documentación de TikTok — sin
+  // él, el widget carga pero muestra "video no disponible".
+  const tiktokId = extractTikTokVideoId(v.url);
+  if (!tiktokId) return null;
+
   return (
     <div className="flex aspect-[9/16] w-full items-center justify-center overflow-hidden border border-line bg-ink-charcoal [&_section]:!m-0 [&_section]:!min-w-0">
       <blockquote
         className="tiktok-embed"
         cite={v.url}
+        data-video-id={tiktokId}
         style={{ maxWidth: "100%", minWidth: "100%" }}
       >
         <a href={v.url} target="_blank" rel="noopener noreferrer" />
