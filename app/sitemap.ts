@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 // ⚠️ Debe coincidir con SITE_URL en app/layout.tsx
-const SITE_URL = "https://imperiowebsite.vercel.app";
+const SITE_URL = "https://barberimperio.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

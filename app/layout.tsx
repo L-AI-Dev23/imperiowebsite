@@ -3,7 +3,7 @@ import { Cinzel, Jost } from "next/font/google";
 import "./globals.css";
 
 // ⚠️ IMPORTANTE: reemplaza esta URL por tu dominio real cuando lo configures.
-const SITE_URL = "https://imperiowebsite.vercel.app";
+const SITE_URL = "https://barberimperio.com";
 
 const cinzel = Cinzel({
   subsets: ["latin"],
