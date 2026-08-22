@@ -7,6 +7,7 @@ import RedesSociales from "@/components/RedesSociales";
 import Galeria from "@/components/Galeria";
 import CTAReserva from "@/components/CTAReserva";
 import Footer from "@/components/Footer";
+import BackToTop from "@/components/BackToTop";
 
 export default function Home() {
   return (
@@ -22,6 +23,7 @@ export default function Home() {
         <CTAReserva />
       </main>
       <Footer />
+      <BackToTop />
     </>
   );
 }
