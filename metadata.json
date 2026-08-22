@@ -1,0 +1,6 @@
+{
+  "name": "Imperio Barber Studio",
+  "description": "Sitio web de Imperio Barber Studio — Barbería referente en Comas, Lima desde 2014.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
