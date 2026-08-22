@@ -33,7 +33,7 @@ export default function BackToTop() {
       type="button"
       onClick={scrollToTop}
       aria-label="Volver arriba"
-      className={`fixed bottom-6 right-6 z-40 flex h-11 w-11 items-center justify-center border border-[#8a713f]/40 bg-[#161412]/90 text-[#c9a15d] shadow-lg backdrop-blur-md transition-all duration-300 hover:border-[#c9a15d] hover:bg-[#201c18] hover:text-[#e4c483] focus:outline-none focus:ring-2 focus:ring-[#c9a15d]/50 active:scale-95 ${
+      className={`fixed bottom-24 right-7 z-40 flex h-11 w-11 items-center justify-center border border-[#8a713f]/40 bg-[#161412]/90 text-[#c9a15d] shadow-lg backdrop-blur-md transition-all duration-300 hover:border-[#c9a15d] hover:bg-[#201c18] hover:text-[#e4c483] focus:outline-none focus:ring-2 focus:ring-[#c9a15d]/50 active:scale-95 ${
         isVisible
           ? "pointer-events-auto translate-y-0 opacity-100"
           : "pointer-events-none translate-y-4 opacity-0"

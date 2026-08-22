@@ -8,6 +8,7 @@ import Galeria from "@/components/Galeria";
 import CTAReserva from "@/components/CTAReserva";
 import Footer from "@/components/Footer";
 import BackToTop from "@/components/BackToTop";
+import WhatsAppFloating from "@/components/WhatsAppFloating";
 
 export default function Home() {
   return (
@@ -24,6 +25,7 @@ export default function Home() {
       </main>
       <Footer />
       <BackToTop />
+      <WhatsAppFloating />
     </>
   );
 }
