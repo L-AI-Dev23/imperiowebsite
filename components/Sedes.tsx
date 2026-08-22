@@ -1,13 +1,37 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { MapPin, Clock } from "lucide-react";
 import { sedes, bookingUrl } from "@/lib/data";
 
+const AUTO_INTERVAL = 6000;
+
 export default function Sedes() {
   const [activa, setActiva] = useState(sedes[0].id);
+  const [paused, setPaused] = useState(false);
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  const goTo = useCallback((id: string) => {
+    setActiva(id);
+  }, []);
+
+  const next = useCallback(() => {
+    setActiva((curr) => {
+      const idx = sedes.findIndex((s) => s.id === curr);
+      return sedes[(idx + 1) % sedes.length].id;
+    });
+  }, []);
+
+  useEffect(() => {
+    if (paused || sedes.length <= 1) return;
+    timerRef.current = setInterval(next, AUTO_INTERVAL);
+    return () => {
+      if (timerRef.current) clearInterval(timerRef.current);
+    };
+  }, [paused, next, activa]);
+
   const sede = sedes.find((s) => s.id === activa)!;
 
   return (
@@ -24,8 +48,8 @@ export default function Sedes() {
             Sedes
           </h2>
           <p className="mt-4 leading-relaxed text-bone-dim">
-            Por ahora contamos con una sede activa. Pronto abriremos una
-            segunda ubicación.
+            Contamos con dos sedes para atenderte. Conoce cada una de nuestras
+            ubicaciones y reserva tu cita en la que más te acomode.
           </p>
         </div>
 
@@ -34,7 +58,7 @@ export default function Sedes() {
             {sedes.map((s) => (
               <button
                 key={s.id}
-                onClick={() => setActiva(s.id)}
+                onClick={() => goTo(s.id)}
                 className={`border px-6 py-2.5 text-xs uppercase tracking-[0.14em] transition-colors ${
                   activa === s.id
                     ? "border-gold bg-gold text-ink"
@@ -55,6 +79,8 @@ export default function Sedes() {
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.4 }}
             className="grid grid-cols-1 gap-10 lg:grid-cols-2"
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
           >
             <div className="flex flex-col justify-center border border-line bg-ink p-8 sm:p-10">
               <h3 className="mb-5 font-display text-2xl text-bone">

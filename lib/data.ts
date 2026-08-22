@@ -43,16 +43,34 @@ export const sedes: Sede[] = [
       },
     ],
   },
-  // Segunda sede: agregar aquí cuando se tengan los datos.
-  // {
-  //   id: "sede-2",
-  //   nombre: "Imperio [Distrito]",
-  //   direccion: "",
-  //   mapaQuery: "",
-  //   mapsUrl: "",
-  //   horario: "",
-  //   barberos: [],
-  // },
+  {
+    id: "praderas",
+    nombre: "Imperio Praderas",
+    direccion: "Av. Micaela Bastidas 299, Comas, Lima 01",
+    mapaQuery: "IMPERIO+Barber+Studio+Av+Micaela+Bastidas+299+Comas+Lima",
+    mapsUrl: "https://maps.app.goo.gl/UnkLC96xjX7DyNy98",
+    horario: "Lunes a Domingo · 10:00 AM – 9:00 PM",
+    barberos: [
+      {
+        nombre: "Obed Flores",
+        especialidad: "Fades y diseño",
+        avatar:
+          "https://etaeiojyhplvtjbdmgfm.supabase.co/storage/v1/object/public/avatars/0b4521fc-3449-4ea1-bdb0-11db51cac60c/avatar.jpeg?t=1785637078823",
+      },
+      {
+        nombre: "Piero Panta",
+        especialidad: "Color y platinado",
+        avatar:
+          "https://etaeiojyhplvtjbdmgfm.supabase.co/storage/v1/object/public/avatars/20308bac-eb45-4bb0-8e78-0a9293d8a059/avatar.jpg?t=1785889313902",
+      },
+      {
+        nombre: "Pool",
+        especialidad: "Barba y clásicos",
+        avatar:
+          "https://etaeiojyhplvtjbdmgfm.supabase.co/storage/v1/object/public/avatars/8c8245cc-1bdb-442b-8a7e-499df9c6a3c0/avatar.jpeg?t=1785893626011",
+      },
+    ],
+  },
 ];
 
 export type Servicio = {
