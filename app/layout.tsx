@@ -1,24 +1,13 @@
 import type { Metadata } from "next";
-import { Cinzel, Jost } from "next/font/google";
 import "./globals.css";
 
 // ⚠️ IMPORTANTE: reemplaza esta URL por tu dominio real cuando lo configures.
 const SITE_URL = "https://barberimperio.com";
 
-const cinzel = Cinzel({
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "900"],
-  variable: "--font-cinzel",
-  display: "swap",
-});
-
-const jost = Jost({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-jost",
-  display: "swap",
-});
+// Google Fonts se carga por <link> (en vez de next/font/google) porque Next 14.2.x
+// falla en build cuando Google devuelve URLs de fuente sin extensión.
+const GOOGLE_FONTS_URL =
+  "https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;900&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&display=swap";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -130,8 +119,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="es" className={`${cinzel.variable} ${jost.variable}`}>
+    <html lang="es">
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link rel="stylesheet" href={GOOGLE_FONTS_URL} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
